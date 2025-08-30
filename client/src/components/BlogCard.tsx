@@ -13,8 +13,8 @@ interface BlogCardProps {
 }
 
 export default function BlogCard({ blog, onLike, isLiked, showActions = true }: BlogCardProps) {
-  const formatDate = (date: Date | string) => {
-    return new Date(date).toLocaleDateString('en-US', {
+  const formatDate = (date: Date | string | null) => {
+    return new Date(date || new Date()).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'short',
       day: 'numeric'

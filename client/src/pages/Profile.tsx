@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
+import { type User as UserType } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 import Navigation from "@/components/Navigation";
 import { Card, CardContent } from "@/components/ui/card";
@@ -14,6 +15,7 @@ import { type BlogWithDetails } from "@shared/schema";
 
 export default function Profile() {
   const { user, isAuthenticated, isLoading: authLoading } = useAuth();
+  const typedUser = user as UserType | undefined;
   const { toast } = useToast();
 
   // Redirect to home if not authenticated
@@ -32,13 +34,13 @@ export default function Profile() {
   }, [isAuthenticated, authLoading, toast]);
 
   const { data: userBlogs = [], isLoading } = useQuery<BlogWithDetails[]>({
-    queryKey: ["/api/users", user?.id, "blogs"],
-    enabled: !!user?.id,
+    queryKey: ["/api/users", typedUser?.id, "blogs"],
+    enabled: !!typedUser?.id,
     retry: false,
   });
 
-  const formatDate = (date: Date | string) => {
-    return new Date(date).toLocaleDateString('en-US', {
+  const formatDate = (date: Date | string | null) => {
+    return new Date(date || new Date()).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
       day: 'numeric'
@@ -80,23 +82,23 @@ export default function Profile() {
           <div className="bg-gradient-to-r from-primary/10 to-accent/10 px-6 py-8">
             <div className="flex items-center gap-6">
               <Avatar className="w-24 h-24">
-                <AvatarImage src={user?.profileImageUrl || undefined} />
+                <AvatarImage src={typedUser?.profileImageUrl || undefined} />
                 <AvatarFallback className="text-2xl">
-                  {user?.firstName?.[0] || user?.email?.[0] || <User className="w-8 h-8" />}
+                  {typedUser?.firstName?.[0] || typedUser?.email?.[0] || <User className="w-8 h-8" />}
                 </AvatarFallback>
               </Avatar>
               <div>
                 <h1 data-testid="text-profile-name" className="text-3xl font-bold text-foreground">
-                  {user?.firstName && user?.lastName 
-                    ? `${user.firstName} ${user.lastName}`
-                    : user?.email || 'Anonymous User'
+                  {typedUser?.firstName && typedUser?.lastName 
+                    ? `${typedUser.firstName} ${typedUser.lastName}`
+                    : typedUser?.email || 'Anonymous User'
                   }
                 </h1>
                 <p data-testid="text-profile-email" className="text-muted-foreground mt-1">
-                  {user?.email}
+                  {typedUser?.email}
                 </p>
                 <p data-testid="text-profile-stats" className="text-sm text-muted-foreground mt-2">
-                  Joined {user?.createdAt ? formatDate(user.createdAt) : 'Recently'} • {userBlogs.length} articles
+                  Joined {typedUser?.createdAt ? formatDate(typedUser.createdAt) : 'Recently'} • {userBlogs.length} articles
                 </p>
               </div>
             </div>

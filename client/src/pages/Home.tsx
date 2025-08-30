@@ -32,8 +32,7 @@ export default function Home() {
   }, [isAuthenticated, authLoading, toast]);
 
   const { data: blogs = [], isLoading } = useQuery<BlogWithDetails[]>({
-    queryKey: ["/api/blogs"],
-    queryParams: { status: "approved", limit: "10" },
+    queryKey: ["/api/blogs?status=approved&limit=10"],
     retry: false,
   });
 
@@ -43,7 +42,7 @@ export default function Home() {
       if (!blogs.length) return {};
       
       const likeStatuses = await Promise.all(
-        blogs.map(async (blog) => {
+        blogs.map(async (blog: BlogWithDetails) => {
           try {
             const response = await fetch(`/api/blogs/${blog.id}/like`, {
               credentials: "include",
@@ -166,7 +165,7 @@ export default function Home() {
             </div>
           ) : (
             <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
-              {blogs.map((blog) => (
+              {blogs.map((blog: BlogWithDetails) => (
                 <BlogCard
                   key={blog.id}
                   blog={blog}

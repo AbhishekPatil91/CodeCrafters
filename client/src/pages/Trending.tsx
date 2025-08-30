@@ -34,8 +34,7 @@ export default function Trending() {
   }, [isAuthenticated, authLoading, toast]);
 
   const { data: trendingBlogs = [], isLoading } = useQuery<BlogWithDetails[]>({
-    queryKey: ["/api/blogs/trending"],
-    queryParams: { limit: "20" },
+    queryKey: ["/api/blogs/trending?limit=20"],
     retry: false,
   });
 
@@ -45,7 +44,7 @@ export default function Trending() {
       if (!trendingBlogs.length) return {};
       
       const likeStatuses = await Promise.all(
-        trendingBlogs.map(async (blog) => {
+        trendingBlogs.map(async (blog: BlogWithDetails) => {
           try {
             const response = await fetch(`/api/blogs/${blog.id}/like`, {
               credentials: "include",
@@ -108,7 +107,7 @@ export default function Trending() {
   };
 
   const getTrendingScore = (blog: BlogWithDetails) => {
-    return blog.likes + blog.views + blog.commentsCount;
+    return (blog.likes || 0) + (blog.views || 0) + blog.commentsCount;
   };
 
   if (authLoading) {
@@ -166,7 +165,7 @@ export default function Trending() {
           </div>
         ) : (
           <div className="space-y-6">
-            {trendingBlogs.map((blog, index) => (
+            {trendingBlogs.map((blog: BlogWithDetails, index: number) => (
               <Card key={blog.id} data-testid={`card-trending-blog-${blog.id}`} className="hover:shadow-lg transition-shadow">
                 <CardContent className="p-6">
                   <div className="flex items-start gap-6">
@@ -231,7 +230,7 @@ export default function Trending() {
                       </div>
                       {blog.tags && blog.tags.length > 0 && (
                         <div className="flex gap-2 mt-4">
-                          {blog.tags.map((tag, tagIndex) => (
+                          {blog.tags.map((tag: string, tagIndex: number) => (
                             <Badge key={tagIndex} variant="secondary" className="text-xs">
                               {tag}
                             </Badge>

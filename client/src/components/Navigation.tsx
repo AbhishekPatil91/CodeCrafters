@@ -1,4 +1,5 @@
 import { useAuth } from "@/hooks/useAuth";
+import { type User as UserType } from "@shared/schema";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -6,6 +7,7 @@ import { PenTool, User, Settings } from "lucide-react";
 
 export default function Navigation() {
   const { user, isAuthenticated } = useAuth();
+  const typedUser = user as UserType | undefined;
   const [location] = useLocation();
 
   const NavLink = ({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) => {
@@ -52,7 +54,7 @@ export default function Navigation() {
                   </Button>
                 </Link>
                 
-                {user?.isAdmin && (
+                {typedUser?.isAdmin && (
                   <Link href="/admin">
                     <Button data-testid="button-admin-dashboard" variant="outline" size="sm">
                       Admin
@@ -62,9 +64,9 @@ export default function Navigation() {
                 
                 <Link href="/profile">
                   <Avatar data-testid="avatar-profile" className="h-8 w-8 cursor-pointer">
-                    <AvatarImage src={user?.profileImageUrl || undefined} />
+                    <AvatarImage src={typedUser?.profileImageUrl || undefined} />
                     <AvatarFallback>
-                      {user?.firstName?.[0] || user?.email?.[0] || <User className="w-4 h-4" />}
+                      {typedUser?.firstName?.[0] || typedUser?.email?.[0] || <User className="w-4 h-4" />}
                     </AvatarFallback>
                   </Avatar>
                 </Link>

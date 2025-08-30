@@ -105,7 +105,8 @@ export class DatabaseStorage implements IStorage {
       query.where(eq(blogs.status, status as any));
     }
 
-    return await query;
+    const result = await query;
+    return result.filter(blog => blog.author) as BlogWithDetails[];
   }
 
   async getBlog(id: string): Promise<BlogWithAuthor | undefined> {
@@ -137,7 +138,7 @@ export class DatabaseStorage implements IStorage {
       .leftJoin(users, eq(blogs.authorId, users.id))
       .where(eq(blogs.id, id));
 
-    return blog;
+    return blog && blog.author ? blog : undefined;
   }
 
   async getBlogsByAuthor(authorId: string): Promise<BlogWithDetails[]> {
@@ -190,7 +191,7 @@ export class DatabaseStorage implements IStorage {
 
   async deleteBlog(id: string): Promise<boolean> {
     const result = await db.delete(blogs).where(eq(blogs.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount ?? 0) > 0;
   }
 
   async updateBlogStatus(id: string, status: string): Promise<Blog | undefined> {
@@ -321,7 +322,7 @@ export class DatabaseStorage implements IStorage {
 
   async deleteComment(id: string): Promise<boolean> {
     const result = await db.delete(comments).where(eq(comments.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount ?? 0) > 0;
   }
 
   // Like operations

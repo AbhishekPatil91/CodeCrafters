@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
+import { type User as UserType } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { apiRequest } from "@/lib/queryClient";
@@ -14,34 +15,34 @@ import { type BlogWithDetails } from "@shared/schema";
 
 export default function AdminDashboard() {
   const { user, isAuthenticated, isLoading: authLoading } = useAuth();
+  const typedUser = user as UserType | undefined;
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
   // Redirect to home if not authenticated or not admin
   useEffect(() => {
-    if (!authLoading && (!isAuthenticated || !user?.isAdmin)) {
+    if (!authLoading && (!isAuthenticated || !typedUser?.isAdmin)) {
       toast({
         title: "Unauthorized",
-        description: user ? "Admin access required" : "You are logged out. Logging in again...",
+        description: typedUser ? "Admin access required" : "You are logged out. Logging in again...",
         variant: "destructive",
       });
       setTimeout(() => {
-        window.location.href = user ? "/" : "/api/login";
+        window.location.href = typedUser ? "/" : "/api/login";
       }, 500);
       return;
     }
   }, [isAuthenticated, authLoading, user, toast]);
 
   const { data: pendingBlogs = [], isLoading: pendingLoading } = useQuery<BlogWithDetails[]>({
-    queryKey: ["/api/blogs"],
-    queryParams: { status: "pending" },
-    enabled: !!user?.isAdmin,
+    queryKey: ["/api/blogs?status=pending"],
+    enabled: !!typedUser?.isAdmin,
     retry: false,
   });
 
   const { data: allBlogs = [], isLoading: allBlogsLoading } = useQuery<BlogWithDetails[]>({
     queryKey: ["/api/blogs", "all"],
-    enabled: !!user?.isAdmin,
+    enabled: !!typedUser?.isAdmin,
     retry: false,
   });
 
@@ -100,7 +101,7 @@ export default function AdminDashboard() {
 
   const approvedBlogs = allBlogs.filter(blog => blog.status === 'approved');
   const thisMonthBlogs = allBlogs.filter(blog => {
-    const blogDate = new Date(blog.createdAt);
+    const blogDate = new Date(blog.createdAt || new Date());
     const now = new Date();
     return blogDate.getMonth() === now.getMonth() && blogDate.getFullYear() === now.getFullYear();
   });
@@ -217,7 +218,7 @@ export default function AdminDashboard() {
               </div>
             ) : (
               <div className="divide-y divide-border">
-                {pendingBlogs.map((blog) => (
+                {pendingBlogs.map((blog: BlogWithDetails) => (
                   <div key={blog.id} data-testid={`card-pending-submission-${blog.id}`} className="p-6">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
@@ -243,7 +244,7 @@ export default function AdminDashboard() {
                         </p>
                         {blog.tags && blog.tags.length > 0 && (
                           <div className="flex gap-2">
-                            {blog.tags.map((tag, index) => (
+                            {blog.tags.map((tag: string, index: number) => (
                               <Badge key={index} variant="secondary" className="text-xs">
                                 {tag}
                               </Badge>

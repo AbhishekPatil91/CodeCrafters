@@ -42,8 +42,7 @@ export default function Search() {
   }, [isAuthenticated, authLoading, toast]);
 
   const { data: searchResults = [], isLoading: searchLoading } = useQuery<BlogWithDetails[]>({
-    queryKey: ["/api/blogs/search"],
-    queryParams: { q: activeQuery, limit: "20" },
+    queryKey: [`/api/blogs/search?q=${activeQuery}&limit=20`],
     enabled: !!activeQuery,
     retry: false,
   });
@@ -54,7 +53,7 @@ export default function Search() {
       if (!searchResults.length) return {};
       
       const likeStatuses = await Promise.all(
-        searchResults.map(async (blog) => {
+        searchResults.map(async (blog: BlogWithDetails) => {
           try {
             const response = await fetch(`/api/blogs/${blog.id}/like`, {
               credentials: "include",
@@ -221,7 +220,7 @@ export default function Search() {
               </div>
             ) : (
               <div className="grid lg:grid-cols-2 gap-6">
-                {searchResults.map((blog) => (
+                {searchResults.map((blog: BlogWithDetails) => (
                   <BlogCard
                     key={blog.id}
                     blog={blog}
