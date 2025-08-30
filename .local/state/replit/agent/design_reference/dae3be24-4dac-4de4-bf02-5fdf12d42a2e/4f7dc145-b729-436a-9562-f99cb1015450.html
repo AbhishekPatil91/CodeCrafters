@@ -1,0 +1,880 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devnovate Blog Platform - VIBE HACK 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)", 
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["var(--font-sans)"],
+                }
+            },
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --radius: 0.5rem;
+            --background: hsl(0 0% 100%);
+            --foreground: hsl(222.2 84% 4.9%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222.2 84% 4.9%);
+            --popover: hsl(0 0% 100%);
+            --popover-foreground: hsl(222.2 84% 4.9%);
+            --primary: hsl(214 88% 45%);
+            --primary-foreground: hsl(210 40% 98%);
+            --secondary: hsl(210 40% 96%);
+            --secondary-foreground: hsl(222.2 84% 4.9%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215.4 16.3% 46.9%);
+            --accent: hsl(158 64% 52%);
+            --accent-foreground: hsl(210 40% 98%);
+            --destructive: hsl(0 84.2% 60.2%);
+            --destructive-foreground: hsl(210 40% 98%);
+            --border: hsl(214.3 31.8% 91.4%);
+            --input: hsl(214.3 31.8% 91.4%);
+            --ring: hsl(214 88% 45%);
+            --font-sans: 'Inter', system-ui, sans-serif;
+        }
+        * {
+            font-family: var(--font-sans);
+        }
+        .active-page {
+            display: block;
+        }
+        .page {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground">
+    <!-- @COMPONENT: Navigation -->
+    <nav class="border-b border-border bg-background sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <div class="flex-shrink-0">
+                        <span class="text-2xl font-bold text-primary">Devnovate</span>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4">
+                            <a href="#" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-foreground hover:text-primary transition-colors" onclick="showPage('homepage')">Home</a>
+                            <a href="#" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:text-primary transition-colors" onclick="showPage('trending')">Trending</a>
+                            <a href="#" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:text-primary transition-colors" onclick="showPage('search')">Search</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="showPage('create-blog')" class="bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm font-medium hover:bg-primary/90 transition-colors">
+                        <i class="fas fa-plus mr-2"></i>Write
+                    </button>
+                    <button onclick="showPage('login')" class="text-muted-foreground hover:text-foreground px-3 py-2 rounded-md text-sm font-medium transition-colors">Login</button>
+                    <button onclick="showPage('profile')" class="bg-secondary text-secondary-foreground p-2 rounded-full hover:bg-secondary/80 transition-colors">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <button onclick="showPage('admin-dashboard')" class="bg-accent text-accent-foreground px-3 py-1 rounded-md text-xs font-medium hover:bg-accent/90 transition-colors">Admin</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- @COMPONENT: Homepage -->
+    <div id="homepage" class="page active-page">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-br from-primary/5 via-accent/5 to-background py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-foreground mb-6">
+                    Share Your <span class="text-primary">Developer</span> Journey
+                </h1>
+                <p class="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
+                    Join Devnovate's community of developers sharing insights, tutorials, and experiences. Write, read, and grow together.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="showPage('create-blog')" class="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors">
+                        Start Writing
+                    </button>
+                    <button onclick="showPage('trending')" class="border border-border px-8 py-3 rounded-lg font-medium hover:bg-secondary transition-colors">
+                        Explore Blogs
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest Blogs -->
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center mb-12">
+                    <h2 class="text-3xl font-bold text-foreground">Latest Articles</h2>
+                    <a href="#" class="text-primary hover:text-primary/80 font-medium">View all →</a>
+                </div>
+                
+                <!-- @MAP: latestBlogs.map(blog => ( -->
+                <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
+                    <article class="bg-card border border-border rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+                        <!-- Modern workspace setup with dual monitors and ergonomic accessories -->
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" alt="Modern workspace setup" class="w-full h-48 object-cover" data-mock="true">
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs font-medium" data-mock="true">React</span>
+                                <span class="text-muted-foreground text-sm" data-mock="true">5 min read</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-foreground mb-2 hover:text-primary cursor-pointer transition-colors" data-mock="true">
+                                Building Modern React Applications with Best Practices
+                            </h3>
+                            <p class="text-muted-foreground mb-4" data-mock="true">
+                                Explore the latest patterns and techniques for creating scalable React applications...
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
+                                        <i class="fas fa-user text-muted-foreground text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium" data-mock="true">Alex Chen</p>
+                                        <p class="text-xs text-muted-foreground" data-mock="true">2 days ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 text-muted-foreground">
+                                    <button class="hover:text-primary transition-colors" data-mock="true">
+                                        <i class="far fa-heart mr-1"></i>24
+                                    </button>
+                                    <button class="hover:text-primary transition-colors" data-mock="true">
+                                        <i class="far fa-comment mr-1"></i>8
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="bg-card border border-border rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+                        <!-- Clean minimalist code editor interface on laptop screen -->
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" alt="Code editor on laptop" class="w-full h-48 object-cover" data-mock="true">
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-accent/10 text-accent px-2 py-1 rounded-full text-xs font-medium" data-mock="true">Node.js</span>
+                                <span class="text-muted-foreground text-sm" data-mock="true">8 min read</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-foreground mb-2 hover:text-primary cursor-pointer transition-colors" data-mock="true">
+                                Optimizing Node.js Performance for Production
+                            </h3>
+                            <p class="text-muted-foreground mb-4" data-mock="true">
+                                Learn essential techniques to boost your Node.js application performance...
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
+                                        <i class="fas fa-user text-muted-foreground text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium" data-mock="true">Sarah Johnson</p>
+                                        <p class="text-xs text-muted-foreground" data-mock="true">4 days ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 text-muted-foreground">
+                                    <button class="hover:text-primary transition-colors" data-mock="true">
+                                        <i class="far fa-heart mr-1"></i>18
+                                    </button>
+                                    <button class="hover:text-primary transition-colors" data-mock="true">
+                                        <i class="far fa-comment mr-1"></i>12
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="bg-card border border-border rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+                        <!-- Complex database visualization with charts and graphs -->
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" alt="Database analytics dashboard" class="w-full h-48 object-cover" data-mock="true">
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded-full text-xs font-medium" data-mock="true">Database</span>
+                                <span class="text-muted-foreground text-sm" data-mock="true">12 min read</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-foreground mb-2 hover:text-primary cursor-pointer transition-colors" data-mock="true">
+                                PostgreSQL vs MongoDB: Choosing the Right Database
+                            </h3>
+                            <p class="text-muted-foreground mb-4" data-mock="true">
+                                A comprehensive comparison to help you make the right database choice...
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
+                                        <i class="fas fa-user text-muted-foreground text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium" data-mock="true">Mike Rodriguez</p>
+                                        <p class="text-xs text-muted-foreground" data-mock="true">1 week ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 text-muted-foreground">
+                                    <button class="hover:text-primary transition-colors" data-mock="true">
+                                        <i class="far fa-heart mr-1"></i>42
+                                    </button>
+                                    <button class="hover:text-primary transition-colors" data-mock="true">
+                                        <i class="far fa-comment mr-1"></i>15
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </section>
+    </div>
+    <!-- @END_COMPONENT: Homepage -->
+
+    <!-- @COMPONENT: Login Page -->
+    <div id="login" class="page">
+        <div class="min-h-screen flex items-center justify-center bg-muted/30">
+            <div class="bg-card p-8 rounded-lg shadow-lg border border-border w-full max-w-md">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-foreground">Welcome Back</h2>
+                    <p class="text-muted-foreground mt-2">Sign in to your Devnovate account</p>
+                </div>
+                
+                <form class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">Email</label>
+                        <input type="email" class="w-full px-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring" placeholder="your@email.com" data-mock="true">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">Password</label>
+                        <input type="password" class="w-full px-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring" placeholder="••••••••" data-mock="true">
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="rounded border-border text-primary focus:ring-ring">
+                            <span class="ml-2 text-sm text-muted-foreground">Remember me</span>
+                        </label>
+                        <a href="#" class="text-sm text-primary hover:text-primary/80">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-primary text-primary-foreground py-2 px-4 rounded-md hover:bg-primary/90 transition-colors" data-implementation="Should authenticate user with JWT">
+                        Sign In
+                    </button>
+                </form>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-muted-foreground">
+                        Don't have an account? 
+                        <button onclick="showPage('register')" class="text-primary hover:text-primary/80 font-medium">Sign up</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Login Page -->
+
+    <!-- @COMPONENT: Register Page -->
+    <div id="register" class="page">
+        <div class="min-h-screen flex items-center justify-center bg-muted/30">
+            <div class="bg-card p-8 rounded-lg shadow-lg border border-border w-full max-w-md">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-foreground">Join Devnovate</h2>
+                    <p class="text-muted-foreground mt-2">Create your account to start writing</p>
+                </div>
+                
+                <form class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">Full Name</label>
+                        <input type="text" class="w-full px-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring" placeholder="John Doe" data-mock="true">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">Email</label>
+                        <input type="email" class="w-full px-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring" placeholder="your@email.com" data-mock="true">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">Password</label>
+                        <input type="password" class="w-full px-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring" placeholder="••••••••" data-mock="true">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">Confirm Password</label>
+                        <input type="password" class="w-full px-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring" placeholder="••••••••" data-mock="true">
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <input type="checkbox" class="rounded border-border text-primary focus:ring-ring">
+                        <span class="ml-2 text-sm text-muted-foreground">I agree to the Terms of Service and Privacy Policy</span>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-primary text-primary-foreground py-2 px-4 rounded-md hover:bg-primary/90 transition-colors" data-implementation="Should create user account with JWT">
+                        Create Account
+                    </button>
+                </form>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-muted-foreground">
+                        Already have an account? 
+                        <button onclick="showPage('login')" class="text-primary hover:text-primary/80 font-medium">Sign in</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Register Page -->
+
+    <!-- @COMPONENT: Create Blog Page -->
+    <div id="create-blog" class="page">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="bg-card border border-border rounded-lg">
+                <div class="border-b border-border px-6 py-4">
+                    <h1 class="text-2xl font-bold text-foreground">Create New Article</h1>
+                    <p class="text-muted-foreground mt-1">Share your knowledge with the developer community</p>
+                </div>
+                
+                <form class="p-6 space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">Title</label>
+                        <input type="text" class="w-full px-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring text-lg" placeholder="Enter your article title..." data-mock="true">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">Tags</label>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm" data-mock="true">React</span>
+                            <span class="bg-accent/10 text-accent px-3 py-1 rounded-full text-sm" data-mock="true">JavaScript</span>
+                        </div>
+                        <input type="text" class="w-full px-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring" placeholder="Add tags (comma separated)" data-mock="true">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">Content</label>
+                        <div class="border border-input rounded-md">
+                            <div class="flex items-center gap-2 p-3 border-b border-border bg-muted/30">
+                                <button type="button" class="p-2 hover:bg-secondary rounded text-muted-foreground hover:text-foreground" title="Bold">
+                                    <i class="fas fa-bold"></i>
+                                </button>
+                                <button type="button" class="p-2 hover:bg-secondary rounded text-muted-foreground hover:text-foreground" title="Italic">
+                                    <i class="fas fa-italic"></i>
+                                </button>
+                                <button type="button" class="p-2 hover:bg-secondary rounded text-muted-foreground hover:text-foreground" title="Link">
+                                    <i class="fas fa-link"></i>
+                                </button>
+                                <button type="button" class="p-2 hover:bg-secondary rounded text-muted-foreground hover:text-foreground" title="Code">
+                                    <i class="fas fa-code"></i>
+                                </button>
+                                <button type="button" class="p-2 hover:bg-secondary rounded text-muted-foreground hover:text-foreground" title="Image">
+                                    <i class="fas fa-image"></i>
+                                </button>
+                            </div>
+                            <textarea class="w-full p-4 min-h-96 resize-none focus:outline-none" placeholder="Write your article content here... You can use Markdown formatting." data-mock="true"></textarea>
+                        </div>
+                        <!-- @FUNCTIONALITY: This editor should implement Markdown support with live preview -->
+                    </div>
+                    
+                    <div class="flex items-center justify-between pt-4 border-t border-border">
+                        <div class="flex items-center gap-4">
+                            <button type="button" onclick="showPage('homepage')" class="px-4 py-2 border border-border rounded-md hover:bg-secondary transition-colors">
+                                Cancel
+                            </button>
+                            <button type="button" class="px-4 py-2 bg-secondary text-secondary-foreground rounded-md hover:bg-secondary/80 transition-colors">
+                                Save Draft
+                            </button>
+                        </div>
+                        <button type="submit" class="px-6 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors" data-implementation="Should submit blog for admin approval">
+                            Submit for Review
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Create Blog Page -->
+
+    <!-- @COMPONENT: User Profile Page -->
+    <div id="profile" class="page">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="bg-card border border-border rounded-lg overflow-hidden">
+                <div class="bg-gradient-to-r from-primary/10 to-accent/10 px-6 py-8">
+                    <div class="flex items-center gap-6">
+                        <div class="w-24 h-24 bg-secondary rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-3xl text-muted-foreground"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-3xl font-bold text-foreground" data-mock="true">Alex Chen</h1>
+                            <p class="text-muted-foreground mt-1" data-mock="true">Full-stack Developer at TechCorp</p>
+                            <p class="text-sm text-muted-foreground mt-2" data-mock="true">Joined January 2024 • 12 articles published</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="px-6 py-6">
+                    <div class="flex border-b border-border mb-6">
+                        <button class="px-4 py-2 border-b-2 border-primary text-primary font-medium">Published Articles</button>
+                        <button class="px-4 py-2 text-muted-foreground hover:text-foreground">Drafts</button>
+                        <button class="px-4 py-2 text-muted-foreground hover:text-foreground">Pending Review</button>
+                    </div>
+                    
+                    <!-- @MAP: userArticles.map(article => ( -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 border border-border rounded-lg hover:bg-muted/30 transition-colors">
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-foreground mb-1" data-mock="true">Building Modern React Applications with Best Practices</h3>
+                                <p class="text-sm text-muted-foreground mb-2" data-mock="true">Published 2 days ago • 24 likes • 8 comments</p>
+                                <div class="flex gap-2">
+                                    <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs" data-mock="true">React</span>
+                                    <span class="bg-accent/10 text-accent px-2 py-1 rounded-full text-xs" data-mock="true">JavaScript</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button class="p-2 text-muted-foreground hover:text-foreground rounded" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="p-2 text-muted-foreground hover:text-destructive rounded" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-4 border border-border rounded-lg hover:bg-muted/30 transition-colors">
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-foreground mb-1" data-mock="true">Advanced TypeScript Patterns for Enterprise Applications</h3>
+                                <p class="text-sm text-muted-foreground mb-2" data-mock="true">Published 1 week ago • 38 likes • 15 comments</p>
+                                <div class="flex gap-2">
+                                    <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-xs" data-mock="true">TypeScript</span>
+                                    <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded-full text-xs" data-mock="true">Architecture</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button class="p-2 text-muted-foreground hover:text-foreground rounded" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="p-2 text-muted-foreground hover:text-destructive rounded" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: User Profile Page -->
+
+    <!-- @COMPONENT: Admin Dashboard -->
+    <div id="admin-dashboard" class="page">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-foreground">Admin Dashboard</h1>
+                <p class="text-muted-foreground mt-2">Manage blog submissions and published content</p>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-card border border-border rounded-lg p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-muted-foreground">Pending Review</p>
+                            <p class="text-2xl font-bold text-foreground" data-mock="true">8</p>
+                        </div>
+                        <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-clock text-orange-600"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-card border border-border rounded-lg p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-muted-foreground">Published</p>
+                            <p class="text-2xl font-bold text-foreground" data-mock="true">42</p>
+                        </div>
+                        <div class="w-12 h-12 bg-accent/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-check text-accent"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-card border border-border rounded-lg p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-muted-foreground">Total Users</p>
+                            <p class="text-2xl font-bold text-foreground" data-mock="true">124</p>
+                        </div>
+                        <div class="w-12 h-12 bg-primary/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-users text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-card border border-border rounded-lg p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-muted-foreground">This Month</p>
+                            <p class="text-2xl font-bold text-foreground" data-mock="true">18</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-calendar text-purple-600"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pending Submissions -->
+            <div class="bg-card border border-border rounded-lg">
+                <div class="border-b border-border px-6 py-4">
+                    <h2 class="text-xl font-semibold text-foreground">Pending Submissions</h2>
+                </div>
+                
+                <!-- @MAP: pendingSubmissions.map(submission => ( -->
+                <div class="divide-y divide-border">
+                    <div class="p-6">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <h3 class="text-lg font-semibold text-foreground mb-2" data-mock="true">
+                                    Building Scalable Microservices with Docker and Kubernetes
+                                </h3>
+                                <div class="flex items-center gap-4 text-sm text-muted-foreground mb-3">
+                                    <span data-mock="true">By Sarah Johnson</span>
+                                    <span data-mock="true">Submitted 2 hours ago</span>
+                                    <span class="bg-orange-100 text-orange-700 px-2 py-1 rounded-full text-xs" data-mock="true">Pending</span>
+                                </div>
+                                <p class="text-muted-foreground mb-4" data-mock="true">
+                                    A comprehensive guide to building and deploying microservices using modern container orchestration...
+                                </p>
+                                <div class="flex gap-2">
+                                    <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs" data-mock="true">Docker</span>
+                                    <span class="bg-accent/10 text-accent px-2 py-1 rounded-full text-xs" data-mock="true">Kubernetes</span>
+                                    <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded-full text-xs" data-mock="true">DevOps</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 ml-6">
+                                <button class="bg-accent text-accent-foreground px-4 py-2 rounded-md text-sm hover:bg-accent/90 transition-colors" data-implementation="Should approve blog submission">
+                                    <i class="fas fa-check mr-2"></i>Approve
+                                </button>
+                                <button class="bg-destructive text-destructive-foreground px-4 py-2 rounded-md text-sm hover:bg-destructive/90 transition-colors" data-implementation="Should reject blog submission">
+                                    <i class="fas fa-times mr-2"></i>Reject
+                                </button>
+                                <button class="bg-secondary text-secondary-foreground px-4 py-2 rounded-md text-sm hover:bg-secondary/80 transition-colors">
+                                    <i class="fas fa-eye mr-2"></i>Preview
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <h3 class="text-lg font-semibold text-foreground mb-2" data-mock="true">
+                                    Introduction to Machine Learning with Python
+                                </h3>
+                                <div class="flex items-center gap-4 text-sm text-muted-foreground mb-3">
+                                    <span data-mock="true">By Mike Rodriguez</span>
+                                    <span data-mock="true">Submitted 5 hours ago</span>
+                                    <span class="bg-orange-100 text-orange-700 px-2 py-1 rounded-full text-xs" data-mock="true">Pending</span>
+                                </div>
+                                <p class="text-muted-foreground mb-4" data-mock="true">
+                                    Learn the fundamentals of machine learning and how to implement common algorithms using Python...
+                                </p>
+                                <div class="flex gap-2">
+                                    <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-xs" data-mock="true">Python</span>
+                                    <span class="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs" data-mock="true">Machine Learning</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 ml-6">
+                                <button class="bg-accent text-accent-foreground px-4 py-2 rounded-md text-sm hover:bg-accent/90 transition-colors" data-implementation="Should approve blog submission">
+                                    <i class="fas fa-check mr-2"></i>Approve
+                                </button>
+                                <button class="bg-destructive text-destructive-foreground px-4 py-2 rounded-md text-sm hover:bg-destructive/90 transition-colors" data-implementation="Should reject blog submission">
+                                    <i class="fas fa-times mr-2"></i>Reject
+                                </button>
+                                <button class="bg-secondary text-secondary-foreground px-4 py-2 rounded-md text-sm hover:bg-secondary/80 transition-colors">
+                                    <i class="fas fa-eye mr-2"></i>Preview
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Admin Dashboard -->
+
+    <!-- @COMPONENT: Trending Page -->
+    <div id="trending" class="page">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-foreground">Trending Articles</h1>
+                <p class="text-muted-foreground mt-2">Discover the most popular content in the developer community</p>
+            </div>
+            
+            <!-- Trending Filters -->
+            <div class="flex flex-wrap gap-4 mb-8">
+                <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium">
+                    This Week
+                </button>
+                <button class="bg-secondary text-secondary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-secondary/80 transition-colors">
+                    This Month
+                </button>
+                <button class="bg-secondary text-secondary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-secondary/80 transition-colors">
+                    All Time
+                </button>
+            </div>
+            
+            <!-- @MAP: trendingBlogs.map((blog, index) => ( -->
+            <div class="space-y-6">
+                <div class="bg-card border border-border rounded-lg p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-start gap-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-accent/20 rounded-lg flex items-center justify-center">
+                                <span class="text-accent font-bold text-xl" data-mock="true">1</span>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-2xl font-bold text-foreground mb-3 hover:text-primary cursor-pointer transition-colors" data-mock="true">
+                                The Complete Guide to Web Performance Optimization
+                            </h2>
+                            <p class="text-muted-foreground mb-4" data-mock="true">
+                                Learn advanced techniques to optimize your web applications for speed and user experience...
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
+                                            <i class="fas fa-user text-muted-foreground text-sm"></i>
+                                        </div>
+                                        <span class="text-sm font-medium" data-mock="true">Emma Wilson</span>
+                                    </div>
+                                    <span class="text-sm text-muted-foreground" data-mock="true">3 days ago</span>
+                                </div>
+                                <div class="flex items-center gap-6 text-muted-foreground">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-heart text-red-500"></i>
+                                        <span data-mock="true">156</span>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-comment"></i>
+                                        <span data-mock="true">42</span>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-eye"></i>
+                                        <span data-mock="true">2.1k</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-2 mt-4">
+                                <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs" data-mock="true">Performance</span>
+                                <span class="bg-accent/10 text-accent px-2 py-1 rounded-full text-xs" data-mock="true">Web Development</span>
+                                <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded-full text-xs" data-mock="true">Optimization</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-card border border-border rounded-lg p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-start gap-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-accent/20 rounded-lg flex items-center justify-center">
+                                <span class="text-accent font-bold text-xl" data-mock="true">2</span>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-2xl font-bold text-foreground mb-3 hover:text-primary cursor-pointer transition-colors" data-mock="true">
+                                Building Real-time Applications with WebSockets
+                            </h2>
+                            <p class="text-muted-foreground mb-4" data-mock="true">
+                                Master the art of real-time communication in web applications using WebSockets and Socket.io...
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
+                                            <i class="fas fa-user text-muted-foreground text-sm"></i>
+                                        </div>
+                                        <span class="text-sm font-medium" data-mock="true">David Kim</span>
+                                    </div>
+                                    <span class="text-sm text-muted-foreground" data-mock="true">1 week ago</span>
+                                </div>
+                                <div class="flex items-center gap-6 text-muted-foreground">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-heart text-red-500"></i>
+                                        <span data-mock="true">124</span>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-comment"></i>
+                                        <span data-mock="true">28</span>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-eye"></i>
+                                        <span data-mock="true">1.8k</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-2 mt-4">
+                                <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-xs" data-mock="true">WebSockets</span>
+                                <span class="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs" data-mock="true">Real-time</span>
+                                <span class="bg-orange-100 text-orange-700 px-2 py-1 rounded-full text-xs" data-mock="true">Node.js</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Trending Page -->
+
+    <!-- @COMPONENT: Search Page -->
+    <div id="search" class="page">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-foreground">Search Articles</h1>
+                <p class="text-muted-foreground mt-2">Find articles on topics you're interested in</p>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="bg-card border border-border rounded-lg p-6 mb-8">
+                <div class="flex gap-4 mb-4">
+                    <div class="flex-1">
+                        <input type="text" placeholder="Search for articles, topics, or authors..." class="w-full px-4 py-3 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-ring" data-mock="true">
+                    </div>
+                    <button class="bg-primary text-primary-foreground px-6 py-3 rounded-lg hover:bg-primary/90 transition-colors" data-implementation="Should search through blog content">
+                        <i class="fas fa-search mr-2"></i>Search
+                    </button>
+                </div>
+                
+                <!-- Filter Tags -->
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-sm text-muted-foreground mr-2">Popular tags:</span>
+                    <button class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm hover:bg-primary/20 transition-colors" data-mock="true">React</button>
+                    <button class="bg-accent/10 text-accent px-3 py-1 rounded-full text-sm hover:bg-accent/20 transition-colors" data-mock="true">Node.js</button>
+                    <button class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm hover:bg-purple-200 transition-colors" data-mock="true">TypeScript</button>
+                    <button class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm hover:bg-blue-200 transition-colors" data-mock="true">Python</button>
+                    <button class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm hover:bg-green-200 transition-colors" data-mock="true">DevOps</button>
+                </div>
+            </div>
+            
+            <!-- Search Results -->
+            <div class="space-y-6">
+                <div class="text-muted-foreground mb-4" data-mock="true">
+                    Showing 3 results for "React performance optimization"
+                </div>
+                
+                <!-- @MAP: searchResults.map(result => ( -->
+                <article class="bg-card border border-border rounded-lg p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h2 class="text-xl font-bold text-foreground mb-2 hover:text-primary cursor-pointer transition-colors" data-mock="true">
+                                React Performance Optimization: A Complete Guide
+                            </h2>
+                            <p class="text-muted-foreground mb-3" data-mock="true">
+                                Learn advanced techniques to optimize React applications, including memoization, code splitting, and virtual DOM optimization...
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-muted-foreground text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium" data-mock="true">Alex Chen</p>
+                                    <p class="text-xs text-muted-foreground" data-mock="true">2 days ago</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs" data-mock="true">React</span>
+                                <span class="bg-accent/10 text-accent px-2 py-1 rounded-full text-xs" data-mock="true">Performance</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 text-muted-foreground">
+                            <span class="text-sm"><i class="far fa-heart mr-1"></i>24</span>
+                            <span class="text-sm"><i class="far fa-comment mr-1"></i>8</span>
+                            <span class="text-sm"><i class="far fa-eye mr-1"></i>342</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- @END_MAP )) -->
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Search Page -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            function showPage(pageId) {
+                // Hide all pages
+                const pages = document.querySelectorAll('.page');
+                pages.forEach(page => {
+                    page.classList.remove('active-page');
+                    page.classList.add('page');
+                });
+                
+                // Show selected page
+                const targetPage = document.getElementById(pageId);
+                if (targetPage) {
+                    targetPage.classList.remove('page');
+                    targetPage.classList.add('active-page');
+                }
+                
+                // Update navigation
+                const navLinks = document.querySelectorAll('.nav-link');
+                navLinks.forEach(link => {
+                    link.classList.remove('text-foreground');
+                    link.classList.add('text-muted-foreground');
+                });
+            }
+            
+            // Make showPage globally available
+            window.showPage = showPage;
+        })();
+    </script>
+</body>
+</html>
