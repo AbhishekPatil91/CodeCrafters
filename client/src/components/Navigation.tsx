@@ -14,13 +14,13 @@ export default function Navigation() {
     const isActive = location === href;
     return (
       <Link href={href}>
-        <a className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+        <span className={`px-3 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer ${
           isActive 
             ? "text-foreground" 
             : "text-muted-foreground hover:text-primary"
         } ${className}`}>
           {children}
-        </a>
+        </span>
       </Link>
     );
   };
@@ -31,7 +31,7 @@ export default function Navigation() {
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center space-x-8">
             <Link href="/">
-              <a className="text-2xl font-bold text-primary">Devnovate</a>
+              <span className="text-2xl font-bold text-primary cursor-pointer">Devnovate</span>
             </Link>
             {isAuthenticated && (
               <div className="hidden md:block">
@@ -63,12 +63,14 @@ export default function Navigation() {
                 )}
                 
                 <Link href="/profile">
-                  <Avatar data-testid="avatar-profile" className="h-8 w-8 cursor-pointer">
-                    <AvatarImage src={typedUser?.profileImageUrl || undefined} />
-                    <AvatarFallback>
-                      {typedUser?.firstName?.[0] || typedUser?.email?.[0] || <User className="w-4 h-4" />}
-                    </AvatarFallback>
-                  </Avatar>
+                  <div className="cursor-pointer">
+                    <Avatar data-testid="avatar-profile" className="h-8 w-8">
+                      <AvatarImage src={typedUser?.profileImageUrl || undefined} />
+                      <AvatarFallback>
+                        {typedUser?.firstName?.[0] || typedUser?.email?.[0] || <User className="w-4 h-4" />}
+                      </AvatarFallback>
+                    </Avatar>
+                  </div>
                 </Link>
                 
                 <Button data-testid="button-logout" variant="ghost" asChild>
